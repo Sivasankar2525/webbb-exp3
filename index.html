@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Doctor Appointment Scheduler</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-box {
+            padding: 0.8rem 1.2rem;
+            border: none;
+            border-radius: 25px;
+            width: 300px;
+            outline: none;
+            font-size: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .search-box::placeholder {
+            color: #999;
+        }
+
+        /* Banner Section */
+        .banner {
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%234a90e2" width="1200" height="400"/><circle fill="%23ffffff" cx="200" cy="100" r="30" opacity="0.3"/><circle fill="%23ffffff" cx="800" cy="150" r="25" opacity="0.2"/><circle fill="%23ffffff" cx="1000" cy="200" r="40" opacity="0.3"/><rect fill="%23ffffff" x="300" y="180" width="600" height="40" rx="20" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .banner-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner-content p {
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Welcome Section */
+        .welcome {
+            padding: 4rem 2rem;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .welcome h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .welcome p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #666;
+        }
+
+        /* Image Gallery */
+        .gallery {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: #2c3e50;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item:nth-child(1) {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250"><rect fill="%23e74c3c" width="300" height="250"/><circle fill="%23ffffff" cx="150" cy="80" r="40" opacity="0.3"/><rect fill="%23ffffff" x="120" y="120" width="60" height="80" rx="5" opacity="0.4"/><text x="150" y="200" text-anchor="middle" fill="%23ffffff" font-size="16" font-family="Arial">CARDIOLOGY</text></svg>');
+            background-size: cover;
+        }
+
+        .gallery-item:nth-child(2) {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250"><rect fill="%2327ae60" width="300" height="250"/><circle fill="%23ffffff" cx="150" cy="100" r="30" opacity="0.3"/><rect fill="%23ffffff" x="130" y="130" width="40" height="60" rx="20" opacity="0.4"/><text x="150" y="210" text-anchor="middle" fill="%23ffffff" font-size="16" font-family="Arial">PEDIATRICS</text></svg>');
+            background-size: cover;
+        }
+
+        .gallery-item:nth-child(3) {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250"><rect fill="%23f39c12" width="300" height="250"/><rect fill="%23ffffff" x="100" y="60" width="100" height="60" rx="10" opacity="0.3"/><circle fill="%23ffffff" cx="120" cy="140" r="15" opacity="0.4"/><circle fill="%23ffffff" cx="180" cy="140" r="15" opacity="0.4"/><text x="150" y="200" text-anchor="middle" fill="%23ffffff" font-size="16" font-family="Arial">ORTHOPEDICS</text></svg>');
+            background-size: cover;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem 1.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .gallery-caption h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-caption p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-flex {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .content-flex:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .content-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .content-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .content-text {
+            flex: 1;
+        }
+
+        .content-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .content-text p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #4a90e2;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #357abd;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #4a90e2;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: #4a90e2;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 2rem;
+            color: #95a5a6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-box {
+                width: 250px;
+            }
+
+            .banner-content h1 {
+                font-size: 2rem;
+            }
+
+            .content-flex {
+                flex-direction: column !important;
+                gap: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Placeholder images using CSS */
+        .placeholder-img {
+            width: 100%;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .placeholder-img:nth-child(1) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .placeholder-img:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <a href="#" class="logo">MediCare</a>
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="Search doctors, specialties...">
+        </div>
+    </header>
+
+    <!-- Banner Section -->
+    <section class="banner">
+        <div class="banner-content">
+            <h1>Your Health, Our Priority</h1>
+            <p>Book appointments with top doctors easily and conveniently</p>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="welcome">
+        <h2>Welcome to MediCare</h2>
+        <p>MediCare is your trusted platform for scheduling appointments with qualified healthcare professionals. 
+           We connect you with experienced doctors across various specialties, making healthcare accessible and convenient. 
+           Our easy-to-use system allows you to find the right doctor, check availability, and book appointments 
+           that fit your schedule. Your health journey starts here.</p>
+    </section>
+
+    <!-- Image Gallery -->
+    <section class="gallery">
+        <h2>Our Medical Specialties</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-caption">
+                    <h3>Cardiology</h3>
+                    <p>Expert heart care specialists</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-caption">
+                    <h3>Pediatrics</h3>
+                    <p>Compassionate child healthcare</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-caption">
+                    <h3>Orthopedics</h3>
+                    <p>Bone and joint specialists</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <section class="content-section">
+        <div class="content-flex">
+            <div class="content-image">
+                <div class="placeholder-img">Easy Online Booking</div>
+            </div>
+            <div class="content-text">
+                <h3>Simple Online Booking</h3>
+                <p>Schedule your appointments with just a few clicks. Our intuitive booking system allows you to 
+                   select your preferred doctor, choose available time slots, and confirm your appointment instantly. 
+                   No more waiting on hold or playing phone tag with reception staff.</p>
+                <a href="#" class="btn">Book Now</a>
+            </div>
+        </div>
+
+        <div class="content-flex">
+            <div class="content-image">
+                <div class="placeholder-img">Qualified Doctors</div>
+            </div>
+            <div class="content-text">
+                <h3>Trusted Healthcare Professionals</h3>
+                <p>All our doctors are licensed, experienced, and committed to providing the highest quality care. 
+                   Browse through detailed profiles, read patient reviews, and choose the healthcare professional 
+                   that best meets your needs. Quality care is just an appointment away.</p>
+                <a href="#" class="btn">Find Doctors</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>📧 info@medicare.com</p>
+                <p>📞 +1 (555) 123-4567</p>
+                <p>📍 123 Healthcare Ave, Medical City, MC 12345</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <p><a href="#">Book Appointment</a></p>
+                <p><a href="#">Find Doctors</a></p>
+                <p><a href="#">Medical Services</a></p>
+                <p><a href="#">Patient Portal</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <p><a href="#">Help Center</a></p>
+                <p><a href="#">Insurance</a></p>
+                <p><a href="#">Privacy Policy</a></p>
+                <p><a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MediCare - Doctor Appointment Scheduler. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
